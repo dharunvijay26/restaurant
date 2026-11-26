@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Food Paradise Restaurant</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Georgia, "Times New Roman", serif;
+            background-color: #eeefee;
+            color: #222;
+            padding: 0 5%;
+        }
+
+        /* Header / Logo */
+        header {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 30px;
+            padding: 60px 0 50px;
+        }
+
+        .logo-icon {
+            width: 110px;
+            height: 150px;
+        }
+
+        .logo-text {
+            font-size: 52px;
+            letter-spacing: 12px;
+            font-weight: bold;
+            color: #495e57;
+            text-transform: uppercase;
+        }
+
+        /* Navigation */
+        nav {
+            background-color: #333;
+            border-radius: 30px;
+            padding: 22px 50px;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-family: "Courier New", monospace;
+            font-size: 26px;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            color: #f4ce14;
+        }
+
+        /* Banner */
+        .banner {
+            margin-top: 40px;
+            min-height: 330px;
+            border-radius: 30px;
+            background:
+                linear-gradient(rgba(0,0,0,0.35), rgba(0,0,0,0.35)),
+                url("https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?w=1400") center/cover;
+            color: white;
+            padding: 40px 30px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .banner h1 {
+            font-size: 56px;
+            letter-spacing: -2px;
+        }
+
+        .banner p {
+            font-size: 19px;
+            line-height: 1.8;
+            font-weight: bold;
+            max-width: 1100px;
+        }
+
+        /* Three Info Cards */
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .card {
+            background-color: #f5e6da;
+            border-radius: 30px;
+            padding: 30px;
+        }
+
+        .card h2 {
+            font-size: 40px;
+            margin-bottom: 40px;
+            letter-spacing: -1px;
+        }
+
+        .card img {
+            width: 100%;
+            height: 330px;
+            object-fit: cover;
+            display: block;
+            margin-bottom: 35px;
+        }
+
+        .card p {
+            line-height: 1.9;
+            font-size: 18px;
+            margin-bottom: 25px;
+        }
+
+        .card a {
+            color: blue;
+        }
+
+        .card ul {
+            list-style: none;
+            font-family: Arial, sans-serif;
+            line-height: 2;
+            margin-left: 70px;
+        }
+
+        /* Common Section */
+        section {
+            padding: 60px 0 10px;
+        }
+
+        section > h1 {
+            text-align: center;
+            color: #495e57;
+            font-size: 40px;
+            margin-bottom: 35px;
+            letter-spacing: 2px;
+        }
+
+        /* Menu */
+        .food-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .food-card {
+            background: #f5e6da;
+            border-radius: 30px;
+            overflow: hidden;
+            padding-bottom: 20px;
+            text-align: center;
+        }
+
+        .food-card img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .food-card h3 {
+            margin: 18px 10px 8px;
+            font-size: 22px;
+        }
+
+        .food-card p {
+            color: #495e57;
+            font-weight: bold;
+            font-size: 18px;
+        }
+
+        /* Administration */
+        .admin-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .admin-card {
+            background: #f5e6da;
+            padding: 30px 20px;
+            border-radius: 30px;
+            text-align: center;
+        }
+
+        .admin-card img {
+            width: 130px;
+            height: 130px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid #495e57;
+        }
+
+        .admin-card h3 {
+            margin-top: 15px;
+            font-size: 22px;
+        }
+
+        .admin-card p {
+            color: #555;
+            margin-top: 8px;
+            font-family: Arial, sans-serif;
+        }
+
+        /* Contact */
+        .contact-box {
+            background: #f5e6da;
+            border-radius: 30px;
+            padding: 40px;
+            text-align: center;
+            line-height: 2.2;
+            font-size: 20px;
+        }
+
+        /* Footer */
+        footer {
+            margin-top: 50px;
+            padding: 20px 0 40px;
+        }
+
+        .footer-top {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+        }
+
+        .footer-logo {
+            width: 120px;
+            height: 140px;
+            border: 3px solid #495e57;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .footer-logo svg {
+            width: 55px;
+            height: 75px;
+        }
+
+        .footer-line {
+            flex: 1;
+            border-top: 3px solid #333;
+        }
+
+        .footer-text {
+            text-align: center;
+            margin-top: 50px;
+            color: #4a4fa8;
+            font-size: 20px;
+        }
+
+        .footer-text span {
+            color: #e0243a;
+        }
+
+        /* Responsive */
+        @media (max-width: 1000px) {
+            .cards,
+            .food-container,
+            .admin-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .logo-text {
+                font-size: 36px;
+                letter-spacing: 6px;
+            }
+        }
+
+        @media (max-width: 650px) {
+            .cards,
+            .food-container,
+            .admin-container {
+                grid-template-columns: 1fr;
+            }
+
+            header {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .logo-text {
+                font-size: 28px;
+                letter-spacing: 4px;
+            }
+
+            nav {
+                justify-content: center;
+                padding: 18px;
+            }
+
+            nav a {
+                font-size: 18px;
+            }
+
+            .banner h1 {
+                font-size: 34px;
+            }
+
+            .card ul {
+                margin-left: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- Header with Logo -->
+<header>
+    <svg class="logo-icon" viewBox="0 0 100 140" xmlns="http://www.w3.org/2000/svg">
+        <path d="M45 10 C70 0 90 15 85 45 C95 80 70 125 45 135 C15 120 5 80 15 50 C20 30 30 18 45 10 Z" fill="#495e57"/>
+        <path d="M35 20 C50 10 62 15 60 30 C55 40 40 45 32 38 C28 30 30 24 35 20 Z" fill="none" stroke="#eeefee" stroke-width="3"/>
+    </svg>
+    <div class="logo-text">Food Paradise</div>
+</header>
+
+<!-- Navigation Menu -->
+<nav>
+    <a href="#home">Home</a>
+    <a href="#menu">Menu</a>
+    <a href="#administration">Administration</a>
+    <a href="#contact">Contact Us</a>
+</nav>
+
+<!-- Home Banner -->
+<div class="banner" id="home">
+    <h1>Welcome to Food Paradise</h1>
+    <p>Delicious Food, Wonderful Memories! Fresh • Tasty • Healthy. Enjoy our freshly prepared dishes made with love, served in a warm and friendly atmosphere for you and your family.</p>
+</div>
+
+<!-- Three Info Cards -->
+<div class="cards">
+    <div class="card">
+        <h2>Our New Menu</h2>
+        <img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=600" alt="Grilled Skewers">
+        <p>Discover our latest dishes, from juicy burgers and cheesy pizzas to aromatic biryani and fresh salads. Every plate is made with the finest ingredients.</p>
+        <a href="#menu">See our new menu</a>
+    </div>
+
+    <div class="card">
+        <h2>Book a table</h2>
+        <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=600" alt="Fresh Salad Bowl">
+        <p>Planning a family dinner or a get-together with friends? Reserve your table in advance and enjoy a comfortable dining experience with us.</p>
+        <a href="#contact">Book your table now</a>
+    </div>
+
+    <div class="card">
+        <h2>Opening Hours</h2>
+        <img src="https://images.unsplash.com/photo-1577219491135-ce391730fb2c?w=600" alt="Chef at work">
+        <p>Our kitchen is open every day to serve you hot and fresh food. Come visit us at the times below.</p>
+        <ul>
+            <li>Mon - Fri: 10am - 10pm</li>
+            <li>Sat: 10am - 11pm</li>
+            <li>Sun: 10am - 9pm</li>
+        </ul>
+    </div>
+</div>
+
+<!-- Menu Page -->
+<section id="menu">
+    <h1>OUR FOOD MENU</h1>
+
+    <div class="food-container">
+
+        <div class="food-card">
+            <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=500" alt="Burger">
+            <h3>Cheese Burger</h3>
+            <p>₹150</p>
+        </div>
+
+        <div class="food-card">
+            <img src="https://images.unsplash.com/photo-1579751626657-72bc17010498?w=500" alt="Pizza">
+            <h3>Margherita Pizza</h3>
+            <p>₹250</p>
+        </div>
+
+        <div class="food-card">
+            <img src="https://images.unsplash.com/photo-1563379091339-03246963d96c?w=500" alt="Biryani">
+            <h3>Chicken Biryani</h3>
+            <p>₹200</p>
+        </div>
+
+        <div class="food-card">
+            <img src="https://images.unsplash.com/photo-1569718212165-3a8278d5f624?w=500" alt="Noodles">
+            <h3>Veg Noodles</h3>
+            <p>₹120</p>
+        </div>
+
+        <div class="food-card">
+            <img src="https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?w=500" alt="Salad">
+            <h3>Fresh Salad</h3>
+            <p>₹100</p>
+        </div>
+
+        <div class="food-card">
+            <img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=500" alt="Sandwich">
+            <h3>Sandwich</h3>
+            <p>₹90</p>
+        </div>
+
+        <div class="food-card">
+            <img src="https://images.unsplash.com/photo-1551183053-bf91a1d81141?w=500" alt="Pasta">
+            <h3>White Sauce Pasta</h3>
+            <p>₹180</p>
+        </div>
+
+        <div class="food-card">
+            <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=500" alt="Tacos">
+            <h3>Cheese Tacos</h3>
+            <p>₹160</p>
+        </div>
+
+        <div class="food-card">
+            <img src="https://images.unsplash.com/photo-1565958011703-44f9829ba187?w=500" alt="Cake">
+            <h3>Chocolate Cake</h3>
+            <p>₹110</p>
+        </div>
+
+        <div class="food-card">
+            <img src="https://images.unsplash.com/photo-1497034825429-c343d7c6a68f?w=500" alt="Ice Cream">
+            <h3>Ice Cream</h3>
+            <p>₹80</p>
+        </div>
+
+        <div class="food-card">
+            <img src="https://images.unsplash.com/photo-1551024506-0bccd828d307?w=500" alt="Donut">
+            <h3>Chocolate Donut</h3>
+            <p>₹70</p>
+        </div>
+
+        <div class="food-card">
+            <img src="https://images.unsplash.com/photo-1546173159-315724a31696?w=500" alt="Milkshake">
+            <h3>Milkshake</h3>
+            <p>₹100</p>
+        </div>
+
+    </div>
+</section>
+
+<!-- Administration Page -->
+<section id="administration">
+    <h1>OUR ADMINISTRATION</h1>
+
+    <div class="admin-container">
+
+        <div class="admin-card">
+            <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Manager">
+            <h3>Rahul Kumar</h3>
+            <p>Managing Director</p>
+        </div>
+
+        <div class="admin-card">
+            <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Manager">
+            <h3>Priya Sharma</h3>
+            <p>General Manager</p>
+        </div>
+
+        <div class="admin-card">
+            <img src="https://randomuser.me/api/portraits/men/45.jpg" alt="Chef">
+            <h3>Arun Kumar</h3>
+            <p>Head Chef</p>
+        </div>
+
+        <div class="admin-card">
+            <img src="https://randomuser.me/api/portraits/women/68.jpg" alt="HR">
+            <h3>Divya Raj</h3>
+            <p>HR Manager</p>
+        </div>
+
+        <div class="admin-card">
+            <img src="https://randomuser.me/api/portraits/men/75.jpg" alt="Accountant">
+            <h3>Vijay Anand</h3>
+            <p>Finance Manager</p>
+        </div>
+
+        <div class="admin-card">
+            <img src="https://randomuser.me/api/portraits/women/65.jpg" alt="Marketing">
+            <h3>Meena Devi</h3>
+            <p>Marketing Manager</p>
+        </div>
+
+    </div>
+</section>
+
+<!-- Contact Page -->
+<section id="contact">
+    <h1>CONTACT US</h1>
+
+    <div class="contact-box">
+        <p><b>Restaurant:</b> Food Paradise</p>
+        <p><b>Address:</b> Chennai, Tamil Nadu, India</p>
+        <p><b>Phone:</b> +91 98765 43210</p>
+        <p><b>Email:</b> foodparadise@gmail.com</p>
+        <p><b>Working Hours:</b> 10 AM - 10 PM</p>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer>
+    <div class="footer-top">
+        <div class="footer-logo">
+            <svg viewBox="0 0 100 140" xmlns="http://www.w3.org/2000/svg">
+                <path d="M45 10 C70 0 90 15 85 45 C95 80 70 125 45 135 C15 120 5 80 15 50 C20 30 30 18 45 10 Z" fill="#495e57"/>
+            </svg>
+        </div>
+        <div class="footer-line"></div>
+    </div>
+
+    <p class="footer-text">Designed and Developed by <span>Ahamed</span></p>
+    <p class="footer-text" style="margin-top:10px; font-size:16px;">© 2026 Food Paradise | All Rights Reserved.</p>
+</footer>
+
+</body>
+</html>
